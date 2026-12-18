@@ -1,0 +1,23 @@
+{
+  "name": "رفيق مهندس الموقع",
+  "short_name": "مهندس الموقع",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#172b4d",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "دليل فحص ومتابعة وتقارير تنفيذ المباني",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

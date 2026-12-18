@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b4d"><meta name="description" content="رفيق مهندس الموقع - قوائم فحص ومتابعة وتقارير تنفيذ المباني">
+<link rel="manifest" href="manifest.webmanifest">
+<title>رفيق مهندس الموقع</title>
+<style>
+:root{--navy:#172b4d;--blue:#2457a6;--bg:#f3f5f8;--card:#fff;--ink:#182230;--muted:#667085;--line:#e4e7ec;--green:#16834a;--orange:#b76e00;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55}
+header{background:var(--navy);color:white;padding:16px 16px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+.head{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:19px;margin:0}header small{opacity:.8}
+nav{display:flex;gap:7px;overflow:auto;padding:12px max(12px,calc((100% - 900px)/2));background:#fff;border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 13px;color:var(--ink);font-weight:600}
+nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+main{max-width:900px;margin:16px auto;padding:0 12px 90px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px #1018280a}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+label{display:block;font-size:13px;font-weight:650;margin:8px 0 4px}input,textarea,select{width:100%;padding:11px;border:1px solid #cfd5df;border-radius:9px;background:white;font:inherit;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:#eef2f7;color:#24344d;border:1px solid var(--line)}button.danger{background:#b42318}button.good{background:#16834a}
+button:disabled{opacity:.45}
+.muted{color:var(--muted);font-size:13px}.stat{font-size:26px;font-weight:800;color:var(--navy)}.progress{height:8px;background:#e8edf4;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#16834a}
+.stage{display:flex;align-items:center;gap:12px}.stage .num{background:#eaf0fb;color:var(--blue);font-weight:800;border-radius:10px;padding:8px 10px}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.itemtop{display:flex;gap:9px;align-items:flex-start}.item input[type=checkbox]{width:21px;height:21px;flex:none;margin:3px 0 0;accent-color:var(--green)}
+.itemtitle{font-weight:650}.item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.tag{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;background:#eef2f7;color:#344054;margin:3px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:13px;padding:8px 10px}
+.notice{background:#fff8e6;border:1px solid #f2d28b;border-radius:10px;padding:10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:520px){.grid{grid-template-columns:1fr}.head h1{font-size:17px}}
+.hidden{display:none!important}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:var(--muted);z-index:3}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}.pill{font-size:12px;color:#344054;background:#f2f4f7;border-radius:20px;padding:4px 8px}
+@media print{header,nav,footer,.no-print{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}.panel{display:none!important}#reportsPanel{display:block!important}#reportPanel{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1>رفيق مهندس الموقع</h1><small>قوائم فحص • ضبط جودة • متابعة • تقارير</small></div><span id="installHint" class="pill">نسخة ميدانية</span></div></header>
+<nav class="no-print">
+<button class="active" data-tab="home">الرئيسية</button><button data-tab="check">قوائم الفحص</button><button data-tab="project">بيانات المشروع</button><button data-tab="reports">التقارير</button><button data-tab="manage">إدارة الدليل</button>
+</nav>
+<main>
+<section id="homePanel" class="panel active">
+<div class="card"><h2>ملخص المشروع النشط</h2><div id="homeProject">لا يوجد مشروع مسجل بعد.</div><div class="grid"><div><div class="muted">نسبة إكمال قوائم الفحص</div><div class="stat" id="overall">0%</div></div><div><div class="muted">النقاط المفحوصة</div><div class="stat" id="counts">0 / 0</div></div></div><div class="progress"><span id="overallBar" style="width:0%"></span></div></div>
+<div class="card"><h2>مهم قبل البدء</h2><div class="notice">هذا الدليل مرجع ميداني عام. المرجع الحاكم دائماً هو آخر مخططات معتمدة، والمواصفات والعقد والكود المحلي وتعليمات الاستشاري. لا تعتمد الصب أو إخفاء الأعمال قبل إتمام نقاط التوقف والاعتمادات المطلوبة.</div></div>
+<div class="card"><h2>مراحل التنفيذ</h2><div id="homeStages"></div></div>
+</section>
+<section id="checkPanel" class="panel">
+<div class="card"><div class="sectionhead"><h2>قوائم الفحص والاستلام</h2><span id="stageProgress" class="pill">0%</span></div>
+<label>اختر المرحلة</label><select id="stageSelect"></select><div id="stageDetail"></div></div>
+</section>
+<section id="projectPanel" class="panel">
+<div class="card"><h2>بيانات المشروع</h2>
+<label>اسم المشروع</label><input id="pname" placeholder="مثال: مبنى سكني - شمبات">
+<div class="grid"><div><label>المالك</label><input id="owner"></div><div><label>المقاول</label><input id="contractor"></div><div><label>الاستشاري</label><input id="consultant"></div><div><label>مهندس الموقع</label><input id="engineer"></div><div><label>الموقع</label><input id="location"></div><div><label>تاريخ البداية</label><input id="startDate" type="date"></div></div>
+<label>وصف المشروع / عدد الطوابق / ملاحظات عامة</label><textarea id="pnotes"></textarea><div class="actions"><button id="saveProject">حفظ بيانات المشروع</button></div></div>
+<div class="card"><h3>إدارة نسخ البيانات</h3><p class="muted">البيانات تحفظ محلياً على هذا الجهاز والمتصفح. صدّر نسخة احتياطية دورياً، خصوصاً قبل تغيير الهاتف أو المتصفح.</p><div class="actions"><button class="secondary" id="exportBackup">تصدير نسخة احتياطية</button><button class="secondary" id="importBackupBtn">استيراد نسخة احتياطية</button><input id="importBackup" type="file" accept="application/json" class="hidden"></div></div>
+</section>
+<section id="reportsPanel" class="panel">
+<div class="card"><h2>تقرير الموقع</h2><div class="grid"><div><label>نوع التقرير</label><select id="reportType"><option>تقرير يومي</option><option>تقرير أسبوعي</option><option>تقرير شهري</option><option>تقرير استلام بند</option></select></div><div><label>التاريخ</label><input type="date" id="reportDate"></div></div>
+<label>الأعمال المنفذة</label><textarea id="workDone" placeholder="وصف الأعمال والكميات المنفذة..."></textarea><label>العمالة والمعدات</label><textarea id="resources"></textarea><label>المواد المستلمة / المستخدمة</label><textarea id="materials"></textarea><label>الملاحظات والمعوقات</label><textarea id="issues"></textarea><label>التوجيهات والإجراءات التصحيحية</label><textarea id="actionsText"></textarea><label>خطة الفترة القادمة</label><textarea id="nextPlan"></textarea><label>صور الموقع (اختياري)</label><input id="reportPhotos" type="file" accept="image/*" multiple><div class="actions"><button id="saveReport">حفظ التقرير</button><button class="secondary" id="printReport">معاينة / طباعة PDF</button></div></div>
+<div class="card"><h3>التقارير المحفوظة</h3><div id="savedReports" class="muted">لا توجد تقارير بعد.</div></div>
+<div id="reportPanel" class="card hidden"></div>
+</section>
+<section id="managePanel" class="panel">
+<div class="card"><h2>تخصيص دليل الفحص</h2><p class="muted">يمكنك إضافة مراحل وبنود وتعديل النصوص والاشتراطات بما يتوافق مع المشروع. البنود الافتراضية قابلة للتحرير والحذف.</p>
+<label>المرحلة</label><select id="manageStage"></select><label>اسم البند / نقطة الفحص</label><input id="newTitle" placeholder="مثال: التحقق من أفقية الشدة">
+<label>خطوات التنفيذ / طريقة التحقق</label><textarea id="newSteps"></textarea><label>اشتراطات ومواصفات / معيار القبول</label><textarea id="newSpec"></textarea><label>مخاطر أو أخطاء شائعة</label><textarea id="newRisk"></textarea><label>تصنيف النقطة</label><select id="newKind"><option>فحص جودة</option><option>نقطة توقف قبل الاستمرار</option><option>سلامة مهنية</option><option>توثيق واعتماد</option></select>
+<div class="actions"><button id="addItem">إضافة بند إلى المرحلة</button><button class="secondary" id="addStage">إضافة مرحلة جديدة</button><button class="secondary" id="renameStage">تعديل اسم المرحلة</button></div></div>
+<div class="card"><h3>تحرير البنود الحالية</h3><div id="editItems"></div></div>
+</section>
+</main>
+<footer>رفيق مهندس الموقع • حفظ محلي على الجهاز • صدّر نسخة احتياطية بانتظام</footer>
+<script>
+const seed=[
+["01","تجهيز الموقع والمسح","تجهيزات أولية وتحديد الموقع",[
+["مراجعة مستندات المشروع وآخر إصدار للمخططات","اعتماد قائمة المخططات والمواصفات والعقد وآخر التعديلات؛ سحب النسخ الملغاة من الموقع.","يجب العمل على نسخ معتمدة ومؤرخة؛ توثيق أي تعارض بطلب استيضاح RFI.","تنفيذ وفق مخطط قديم أو شفهي.","توثيق واعتماد"],
+["التحقق من حدود الأرض والارتدادات","مراجعة مستندات الملكية/التسليم والرفع المساحي وتثبيت نقاط مرجعية.","تأكيد الحدود والمناسيب بواسطة مسّاح مؤهل وبالمرجع المعتمد.","بدء الحفر قبل تثبيت الحدود.","نقطة توقف قبل الاستمرار"],
+["توقيع المحاور والمناسيب","نقل المحاور من شبكة الإحداثيات؛ إنشاء Bench Mark ثابت؛ مراجعة الأقطار والأبعاد.","مطابقة المحاور والأبعاد والمناسيب مع اللوحات؛ حماية نقاط التوقيع.","فقدان نقاط المرجع أثناء حركة المعدات.","فحص جودة"],
+["تجهيز الموقع والسلامة","تسوير الموقع، اللوحات التحذيرية، ممرات الحركة، التخزين، الكهرباء المؤقتة ومكافحة الحريق.","توفير معدات الوقاية وخطة الطوارئ ومرافق العاملين حسب متطلبات المشروع.","كابلات مكشوفة، تخزين غير آمن، غياب فصل المشاة عن المعدات.","سلامة مهنية"]]],
+["02","الحفر وأعمال التربة","الحفر والإحلال والردم",[
+["مراجعة تقرير التربة ومنسوب التأسيس","مطابقة نوع الأساس ومنسوب التأسيس مع تقرير التربة والمخططات؛ طلب توجيه عند اختلاف التربة.","لا يعتمد منسوب أو قدرة تحمل من التقدير البصري؛ اعتماد المهندس الجيوتقني عند الحاجة.","التأسيس على تربة مقلقلة أو غير مطابقة.","نقطة توقف قبل الاستمرار"],
+["فحص الحفر والأبعاد والمناسيب","قياس الطول والعرض والعمق والاستقامة؛ فحص جوانب الحفر وقاعه وإزالة المواد المفككة.","مطابقة اللوحات؛ تدعيم جوانب الحفر أو عمل ميول آمنة وفق طبيعة التربة والعمق.","انهيار جوانب الحفر أو تجمع المياه.","فحص جودة"],
+["فحص نزح المياه وحماية الخدمات","تحديد الخدمات القائمة؛ تنفيذ نزح وتصريف آمن عند الحاجة؛ عدم إضعاف أساسات مجاورة.","عدم تصريف المياه بما يسبب ضرراً للجوار أو انجراف التربة.","الحفر قرب كابلات أو خطوط غير محددة.","سلامة مهنية"],
+["استلام الإحلال والردم والدمك","اعتماد مادة الإحلال؛ فرش طبقات منتظمة؛ ضبط الرطوبة؛ الدمك بالمعدة المناسبة؛ إجراء اختبارات الكثافة.","سماكة الطبقة ونسبة الدمك حسب تقرير التربة والمواصفات المعتمدة ونتائج المختبر.","ردم طبقات سميكة دون اختبار.","نقطة توقف قبل الاستمرار"]]],
+["03","الخرسانة العادية والأساسات","القواعد واللبشة والميدات",[
+["استلام خرسانة النظافة","فحص المنسوب والأبعاد والنظافة واستواء السطح قبل التسليح.","السماكة والمقاومة والمناسيب حسب المخططات والمواصفات.","صب النظافة فوق تربة رخوة أو ملوثة.","فحص جودة"],
+["استلام الشدات","فحص الأبعاد والمناسيب والتثبيت والإحكام والدعامات وسهولة الصب.","مطابقة أبعاد القاعدة/اللبشة وعدم وجود فتحات تسرب للمونة.","انبعاج الشدة أو تسرب اللباني.","فحص جودة"],
+["استلام حديد التسليح","مطابقة الأقطار والعدد والمسافات والأطوال والتراكبات والخطافات والأشاير؛ مراجعة الغطاء والبسكوت والكراسي.","حسب جدول التسليح والتفاصيل الإنشائية؛ لا تستبدل الأقطار أو تغير الوصلات دون اعتماد.","قص أو ثني الأسياخ ميدانياً خلاف التفاصيل.","نقطة توقف قبل الاستمرار"],
+["اعتماد ما قبل الصب","فحص النظافة، التمديدات المدفونة، الفتحات، مناسيب الصب، مسار المضخة والهزاز، توافر العمالة والاختبارات.","قائمة فحص موقعة؛ اعتماد الاستشاري/المهندس المخول قبل الصب.","صب قبل اعتماد التسليح أو التمديدات.","نقطة توقف قبل الاستمرار"],
+["تنفيذ الصب والمعالجة","التحقق من تذكرة الخلطة؛ أخذ عينات واختبارات الهبوط حسب الخطة؛ الصب على طبقات والدمك بالهزاز؛ تسوية السطح والمعالجة.","الخلطة وزمن النقل والهبوط والعينات والمعالجة حسب المواصفات وخطة ضبط الجودة.","إضافة الماء عشوائياً أو سوء الدمك أو انفصال حبيبي.","فحص جودة"],
+["فك الشدات وفحص الخرسانة","الفك بعد تحقق شروط المقاومة/المدة المعتمدة؛ فحص التعشيش والشروخ والأبعاد؛ توثيق الإصلاح المعتمد.","لا تعالج العيوب الإنشائية دون تقييم واعتماد طريقة الإصلاح.","فك مبكر أو إخفاء عيوب الصب.","توثيق واعتماد"]]],
+["04","الهيكل الخرساني","الأعمدة والكمرات والبلاطات والسلالم",[
+["استلام أشاير وأعمدة الدور","مراجعة مواقع وأقطار وعدد الأشاير؛ الرأسية والغطاء والكانات والرباط.","مطابقة المخططات وجداول التسليح؛ تثبيت القوالب رأسياً.","إزاحة العمود أو نقص الكانات.","نقطة توقف قبل الاستمرار"],
+["استلام شدات الكمرات والبلاطات","فحص المناسيب والسمك والأبعاد والدعائم والاتزان والفتحات وحواف البلاطة.","تدعيم آمن وفق تصميم الشدة؛ مراجعة الهبوط المتوقع والتحميل.","تحميل الشدة بمواد أو معدات فوق المسموح.","سلامة مهنية"],
+["استلام تسليح الكمرات والبلاطات","فحص الحديد السفلي والعلوي والإضافي والكانات والتراكب والكراسي والغطاء والتكثيف حول الفتحات.","مطابقة تفاصيل التسليح والبحور ومناطق العزم والثقب.","نسيان الحديد الإضافي أو تحريك التسليح أثناء الصب.","نقطة توقف قبل الاستمرار"],
+["استلام السلالم والفتحات","فحص مناسيب البسطات والدرجات والارتفاعات والعروض واتجاه السلم والتسليح والفتحات.","مطابقة المعماري والإنشائي والتنسيق مع التشطيبات.","اختلاف ارتفاع أول/آخر درجة أو تعارض مع الخدمات.","فحص جودة"],
+["فحص الصب والمعالجة وفك الشدة","تنظيم الصب وتسلسل التنفيذ والهزاز والفواصل؛ أخذ العينات؛ المعالجة؛ فك الجوانب والدعائم وفق اعتماد.","تطبيق خطة الصب والمعالجة وفك الشدات المعتمدة؛ منع التحميل المبكر.","فواصل باردة أو فك دعائم مبكر.","نقطة توقف قبل الاستمرار"]]],
+["05","أعمال المباني","الطوب والقواطع",[
+["توقيع الحوائط والفتحات","تحديد مواقع الحوائط والسماكات والأبواب والنوافذ ومناسيب العتب.","مطابقة المخطط المعماري والتنسيق مع الإنشائي والخدمات.","تغيير مواقع الحوائط دون اعتماد.","فحص جودة"],
+["فحص المواد والمونة","فحص نوع الطوب وسلامته وتخزينه؛ ضبط نسب وخلط المونة وفق المواصفات.","المواد والمونة مطابقة للمواصفات المعتمدة؛ ترطيب الوحدات عند الحاجة وفق نوعها.","استخدام طوب مكسور أو مونة بدأت بالشك.","فحص جودة"],
+["تنفيذ واستلام المباني","ضبط المدماك والرباط والفواصل والرأسية والاستقامة؛ ملء اللحامات؛ ربط الحائط بالأعمدة حسب التفاصيل.","السماكات والأبعاد والارتفاعات والروابط حسب التفاصيل المعتمدة.","حوائط غير رأسية أو فواصل غير ممتلئة.","فحص جودة"],
+["العتب والتقويات والتمديدات","تنفيذ العتب والتقويات حول الفتحات؛ التنسيق مع مواسير الكهرباء والسباكة قبل الإغلاق.","الأبعاد والتسليح والارتكاز حسب التفاصيل؛ منع تكسير العناصر الإنشائية.","تمديدات عشوائية أو تكسير عمود/كمرة.","نقطة توقف قبل الاستمرار"]]],
+["06","العزل المائي والحراري","الحمامات والأسطح والخزانات",[
+["تجهيز السطح قبل العزل","تنظيف السطح وإزالة الزوائد؛ معالجة التعشيش والشروخ؛ تنفيذ وزرات وزوايا حسب النظام.","السطح جاف/مهيأ حسب تعليمات مادة العزل؛ اعتماد المنتج والنظام.","تطبيق العزل فوق سطح غير مجهز.","فحص جودة"],
+["تنفيذ طبقات العزل","فحص البرايمر والتراكبات والارتفاعات حول المصارف والحوائط وحماية الطبقة.","السماكات وعدد الطبقات والتراكبات حسب نشرة المصنع والمواصفات.","ثقب الغشاء أو ضعف التراكب.","فحص جودة"],
+["اختبار الغمر / التسريب","إغلاق المصارف وملء المنطقة بالماء للمدة والمنسوب المعتمدين؛ فحص أسفلها والجوانب وتوثيق النتيجة.","مدة ومنسوب الاختبار وفق المواصفات واعتماد الاستشاري؛ لا تغطية قبل نجاح الاختبار.","إخفاء العزل قبل الاختبار أو فشل الاختبار.","نقطة توقف قبل الاستمرار"],
+["حماية العزل واستلامه","تنفيذ طبقة الحماية دون إتلاف العزل؛ فحص المصارف والميول ومخارج المياه.","اعتماد الحماية والتفاصيل قبل أعمال التشطيب اللاحقة.","تلف العزل أثناء تركيب البلاط أو الردم.","فحص جودة"]]],
+["07","أعمال الكهرباء والتيار الخفيف","القوى والإنارة والأنظمة",[
+["مراجعة المخططات والتنسيق","مراجعة مخططات القوى والإنارة والتيار الخفيف ومواقع اللوحات والأحمال والتعارضات.","التنسيق مع المعماري والميكانيكي واعتماد أي تغيير.","تنفيذ نقاط دون تنسيق الأثاث أو السقف.","توثيق واعتماد"],
+["تأسيس المواسير والعلب","فحص المسارات والأقطار والتثبيت ونصف قطر الانحناء والعلب والارتفاعات والفصل بين الأنظمة.","حسب المخططات والكود المحلي؛ عدم تجاوز نسب ملء المواسير المسموح بها.","انحناءات حادة أو علب مدفونة أو مسارات مزدحمة.","فحص جودة"],
+["سحب الأسلاك والتوصيلات","مطابقة نوع ومقطع الكابلات؛ ترقيم الدوائر؛ سلامة العزل؛ إحكام النهايات والربط.","مقاطع وحمايات حسب حسابات الأحمال وطول المسار وطريقة التركيب.","وصلات مخفية غير معتمدة أو تحميل زائد.","نقطة توقف قبل الاستمرار"],
+["اللوحات والتأريض والحماية","فحص القواطع وسعاتها وترتيب الدوائر والبار والتأريض وربط الأجزاء المعدنية.","اختبارات الاستمرارية ومقاومة العزل والتأريض والحماية بواسطة فني مؤهل وبقيم الكود/المواصفات.","تشغيل دون اختبار أو غياب التأريض.","سلامة مهنية"],
+["اختبارات التشغيل والتسليم","اختبار الإنارة والمخارج والقواطع والتسرب الأرضي والأنظمة منخفضة التيار؛ تسليم مخططات As-built.","نتائج الاختبارات موثقة؛ ترقيم اللوحات والدوائر وتسليم الكتيبات.","تسليم نظام دون اختبار وظيفي.","توثيق واعتماد"]]],
+["08","أعمال السباكة والصرف","التغذية والصرف والأجهزة",[
+["توقيع المسارات والمناسيب","مراجعة مخططات التغذية والصرف ومواقع الأعمدة والمصارف والأجهزة والتقاطعات.","مطابقة المعماري والتنسيق مع الإنشائي والكهرباء.","تعارض مواسير مع كمرات أو فتحات غير معتمدة.","فحص جودة"],
+["تمديد شبكة التغذية","فحص نوع وقطر المواسير والوصلات والتثبيت والحماية والمسارات ونقاط الصيانة.","حسب ضغط التشغيل والمواصفات ونظام المواسير وتعليمات المصنع.","وصلات غير ملحومة/ملصوقة وفق النظام أو خلط خامات.","فحص جودة"],
+["تمديد شبكة الصرف والتهوية","فحص الأقطار والميول والاتجاهات والمحابس والمصائد وفتحات التسليك والتهوية.","الميول والأقطار حسب التصميم والكود؛ تثبيت يمنع الترهل.","ميول عكسية أو غياب فتحات التسليك.","نقطة توقف قبل الاستمرار"],
+["اختبار الضغط والتسريب","اختبار شبكة التغذية قبل الإغلاق؛ اختبار الصرف بالماء/الطريقة المحددة؛ تسجيل الضغط والمدة والنتائج.","قيم الاختبار ومدته وفق المواصفات وتعليمات النظام واعتماد الاستشاري.","إخفاء الشبكة قبل الاختبار أو إصلاح تسريب دون إعادة اختبار.","نقطة توقف قبل الاستمرار"],
+["تركيب الأجهزة والتشغيل","تركيب الخلاطات والأحواض والمراحيض والسخانات والمضخات؛ اختبار التصريف والتسريب والتشغيل.","تثبيت محكم وسهولة صيانة وعدم وجود تسريب أو روائح.","تسريب عند الوصلات أو ضعف التهوية.","فحص جودة"]]],
+["09","التكييف والتهوية والأنظمة الميكانيكية","إن وجدت بالمشروع",[
+["اعتماد المعدات والمسارات","مطابقة السعات والموديلات ومواقع الوحدات ومسارات الدكت والنحاس والصرف والكهرباء.","اعتماد جداول المعدات والحسابات والرسومات التنفيذية.","اختيار سعة أو موقع دون اعتماد.","توثيق واعتماد"],
+["تركيب الدكت والأنابيب","فحص المقاسات والعزل والدعامات والميول والوصلات وإحكام مجاري الهواء.","حسب الرسومات وتعليمات المصنع ومتطلبات العزل والاختبار.","تسريب هواء أو تكثف أو ميل صرف غير صحيح.","فحص جودة"],
+["اختبارات التشغيل والاتزان","اختبار التسريب والتفريغ والشحن حسب النظام؛ قياس تدفق الهواء ودرجات الحرارة والاهتزاز والضوضاء.","تشغيل بواسطة فني مؤهل وتوثيق قراءات الاختبار والضبط.","تشغيل دون تفريغ/اختبار أو انسداد مصارف التكثيف.","نقطة توقف قبل الاستمرار"]]],
+["10","اللياسة والمحارة","الأسطح الداخلية والخارجية",[
+["تجهيز الأسطح والشبك","تنظيف الحوائط؛ معالجة الفواصل؛ تركيب شبك عند التقاء مواد مختلفة وحول التمديدات حسب التفاصيل.","تجهيز وترطيب السطح وفق نوعه ونظام اللياسة.","اللياسة فوق غبار أو تمديدات غير مثبتة.","فحص جودة"],
+["البؤج والأوتار","تحديد السمك والرأسية والاستواء والزوايا باستخدام القدة والميزان.","سماكات وتفاوتات حسب المواصفات المعتمدة.","زيادة سمك غير مدروسة أو إخفاء تعشيش.","فحص جودة"],
+["تنفيذ واستلام اللياسة","ضبط نسب الخلطة والخلط والتطبيق والقدة والزوايا ومعالجة السطح.","استواء ورأسية وخلو من التطبيب والتشققات والانفصال وفق حدود المشروع.","جفاف سريع أو معالجة غير كافية.","فحص جودة"]]],
+["11","الأرضيات والحوائط والسيراميك","البلاط والرخام والكسوات",[
+["استلام الطبقات والمناسيب","فحص طبقة التسوية والمناسيب والميول ومواقع المصارف وتحديد منسوب التشطيب النهائي.","مطابقة جدول التشطيبات وأبواب الغرف والعتبات.","ارتفاع أرضية يعيق فتح الأبواب أو صرف المياه.","فحص جودة"],
+["تخطيط وتركيب البلاط","اعتماد العينة والاتجاه؛ ضبط خطوط البداية والفواصل والقصات والمواد اللاصقة.","المادة وطريقة التركيب والفواصل حسب المواصفات وتعليمات المصنع.","قصات ضيقة ظاهرة أو اختلاف مناسيب البلاط.","فحص جودة"],
+["استلام الفواصل والميول","فحص انتظام الفواصل والطرق للكشف عن التطبيـل والميول نحو المصارف والتنظيف.","لا تجمع للمياه؛ الفواصل منتظمة؛ نتائج اختبار المياه مقبولة.","تطبيل أو مياه راكدة أو فواصل ناقصة.","نقطة توقف قبل الاستمرار"]]],
+["12","الأبواب والنوافذ والأعمال المعدنية","النجارة والألومنيوم والحدادة",[
+["مراجعة المقاسات والعينات","مطابقة الفتحات والمقاسات والمواد واللون والإكسسوارات والعينات المعتمدة.","اعتماد Shop Drawings والعينات قبل التصنيع والتركيب.","تصنيع قبل اعتماد المقاسات النهائية.","توثيق واعتماد"],
+["التركيب والتثبيت","فحص الشاقول والأفقية والتربيع والتثبيت والملء والعزل حول الإطار.","التثبيت والمواد حسب تفاصيل النظام وتعليمات المصنع.","إطار ملتوي أو تثبيت ضعيف.","فحص جودة"],
+["التشغيل والعزل","اختبار الفتح والإغلاق والأقفال والمفصلات وتصريف المياه وإحكام الهواء والماء.","تشغيل سلس وعدم احتكاك أو تسريب؛ حماية التشطيبات.","تسريب أو صعوبة تشغيل أو خدش الزجاج.","فحص جودة"]]],
+["13","الأسقف والدهانات","الجبس والدهانات والتشطيبات",[
+["استلام الأسقف المستعارة","فحص المناسيب والتعليقات والتدعيم والفتحات وأبواب الصيانة وتنسيق وحدات الإنارة والتكييف.","حسب المخططات المعتمدة وتعليمات النظام؛ تعليق آمن ومستقل عند اللزوم.","إغلاق السقف قبل اختبار الخدمات فوقه.","نقطة توقف قبل الاستمرار"],
+["تجهيز أسطح الدهان","التأكد من جفاف اللياسة ومعالجة الشروخ والصنفرة والمعجون والبطانة.","رطوبة السطح ونوع البرايمر والمواد حسب نظام الدهان.","دهان فوق سطح رطب أو مترب.","فحص جودة"],
+["تنفيذ واستلام الدهانات","فحص اللون والعينة وعدد الأوجه والتغطية وتجانس اللون والزوايا والحواف.","حسب العينة المعتمدة ونشرة المنتج؛ لا آثار فرشاة أو تفاوت ملحوظ.","اختلاف درجات اللون أو تقشر أو تموج.","فحص جودة"]]],
+["14","الأعمال الخارجية والموقع العام","واجهات وتصريف وممرات وزراعة",[
+["استلام الواجهات","فحص تثبيت الكسوات والفواصل والعزل والتصريف والسقالات والحماية.","اعتماد نظام التثبيت والعينات واختبارات السحب عند اشتراطها.","سقوط أجزاء أو تسرب خلف الكسوة.","سلامة مهنية"],
+["شبكات تصريف الأمطار والموقع","فحص الميول والمناسيب والمصارف وغرف التفتيش وربط الشبكات.","اختبار تدفق وعدم تجمع المياه؛ مطابقة مناسيب الموقع والمخططات.","تصريف نحو المبنى أو الجوار.","فحص جودة"],
+["الأرصفة والساحات والتنسيق","فحص طبقات التأسيس والدمك والمناسيب والفواصل والبردورات والإنارة والزراعة.","مطابقة المخططات والميول وسهولة الوصول والصيانة.","هبوط أو عوائق أو تلف خدمات مدفونة.","فحص جودة"]]],
+["15","الاختبارات والتسليم النهائي","الإقفال والتشغيل والتسليم",[
+["إعداد قائمة الملاحظات Punch List","جولة مشتركة لكل غرفة ونظام؛ ترقيم الملاحظات وتحديد المسؤول والموعد والحالة.","كل ملاحظة لها موقع ووصف وصورة ومسؤول وتاريخ إغلاق.","اعتبار الملاحظات الشفهية مغلقة دون تحقق.","توثيق واعتماد"],
+["اختبارات الأنظمة المتكاملة","اختبار الكهرباء والسباكة والتكييف والمضخات والإنذار والأنظمة حسب نطاق المشروع.","محاضر اختبار وتشغيل معتمدة ونتائج مطابقة للمواصفات.","تسليم نظام غير مجرب أو غير متوازن.","نقطة توقف قبل الاستمرار"],
+["مراجعة الوثائق والتسليم","تجميع مخططات As-built، الضمانات، كتيبات التشغيل والصيانة، شهادات المواد والاختبارات ومحاضر الاعتماد.","ملف تسليم كامل ومنظم ورقي ورقمي حسب العقد.","نقص وثائق الضمان أو المخططات النهائية.","توثيق واعتماد"],
+["التسليم والتدريب والإقفال","تدريب المالك/المشغل؛ تسليم المفاتيح وقطع الغيار؛ محضر استلام؛ تحديد فترة الضمان وآلية البلاغات.","توقيع محضر التسليم بعد إغلاق الملاحظات والاتفاق على البنود المتبقية إن وجدت.","تسليم دون شرح التشغيل أو توثيق العدادات والمفاتيح.","توثيق واعتماد"]]]
+];
+const KEY='site_companion_v1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{project:{},stages:seed.map(s=>({id:s[0],name:s[1],desc:s[2],items:s[3].map((x,i)=>({id:s[0]+'-'+i,title:x[0],steps:x[1],spec:x[2],risk:x[3],kind:x[4],done:false,note:'',status:'لم يفحص'}))})),reports:[]}}catch(e){return {project:{},stages:[],reports:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+const $=id=>document.getElementById(id);
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function total(){let a=db.stages.flatMap(s=>s.items);return [a.filter(x=>x.done).length,a.length]}
+function renderAll(){renderHome();fillSelects();renderStage();renderEdit();renderReports();loadProjectForm()}
+function renderHome(){let [d,t]=total();$('overall').textContent=(t?Math.round(d/t*100):0)+'%';$('counts').textContent=d+' / '+t;$('overallBar').style.width=(t?d/t*100:0)+'%';let p=db.project||{};$('homeProject').innerHTML=p.name?`<b>${esc(p.name)}</b><div class="muted">${esc(p.location||'')} • المهندس: ${esc(p.engineer||'غير محدد')}</div>`:'لا يوجد مشروع مسجل بعد.';$('homeStages').innerHTML=db.stages.map(s=>{let n=s.items.filter(x=>x.done).length;return `<div class="item stage"><span class="num">${esc(s.id)}</span><div style="flex:1"><b>${esc(s.name)}</b><div class="muted">${n}/${s.items.length} نقطة مكتملة</div><div class="progress"><span style="width:${s.items.length?n/s.items.length*100:0}%"></span></div></div><button class="secondary" onclick="goStage('${s.id}')">فتح</button></div>`}).join('')}
+function fillSelects(){let opts=db.stages.map(s=>`<option value="${esc(s.id)}">${esc(s.id)} – ${esc(s.name)}</option>`).join('');$('stageSelect').innerHTML=opts;$('manageStage').innerHTML=opts}
+function renderStage(){let s=db.stages.find(x=>x.id===$('stageSelect').value)||db.stages[0];if(!s){$('stageDetail').innerHTML='أضف مرحلة للبدء';return}let d=s.items.filter(x=>x.done).length;$('stageProgress').textContent=`${d}/${s.items.length} مكتمل`;$('stageDetail').innerHTML=`<p class="muted">${esc(s.desc||'')}</p>`+s.items.map((x,i)=>`<div class="item"><div class="itemtop"><input type="checkbox" ${x.done?'checked':''} onchange="toggleItem('${s.id}','${x.id}',this.checked)"><div style="flex:1"><div class="itemtitle">${esc(x.title)}</div><span class="tag">${esc(x.kind)}</span>${x.done?'<span class="tag" style="background:#e8f5ed;color:#176b3a">تم الفحص</span>':''}</div></div><details><summary class="muted">خطوات التنفيذ والاشتراطات والمخاطر</summary><p><b>خطوات التنفيذ والتحقق:</b><br>${esc(x.steps).replace(/\n/g,'<br>')}</p><p><b>اشتراطات ومعيار القبول:</b><br>${esc(x.spec).replace(/\n/g,'<br>')}</p><p><b>نقاط الانتباه:</b><br>${esc(x.risk).replace(/\n/g,'<br>')}</p></details><label>حالة الاستلام</label><select onchange="setStatus('${s.id}','${x.id}',this.value)">${['لم يفحص','مقبول','مقبول بتحفظ','مرفوض','غير منطبق'].map(v=>`<option ${x.status===v?'selected':''}>${v}</option>`).join('')}</select><label>ملاحظة المهندس</label><textarea placeholder="الموقع، القياس، سبب الرفض، الإجراء المطلوب..." onchange="setNote('${s.id}','${x.id}',this.value)">${esc(x.note||'')}</textarea></div>`).join('')+`<div class="notice">نقطة توقف: لا تسمح بالانتقال للمرحلة التالية أو إخفاء العمل قبل استكمال الاعتماد والاختبارات المطلوبة.</div>`}
+function toggleItem(sid,id,v){let x=findItem(sid,id);x.done=v;if(v&&x.status==='لم يفحص')x.status='مقبول';if(!v&&x.status==='مقبول')x.status='لم يفحص';save()}
+function setStatus(sid,id,v){findItem(sid,id).status=v;findItem(sid,id).done=['مقبول','غير منطبق'].includes(v);save()}
+function setNote(sid,id,v){findItem(sid,id).note=v;localStorage.setItem(KEY,JSON.stringify(db))}
+function findItem(sid,id){return db.stages.find(s=>s.id===sid).items.find(x=>x.id===id)}
+function goStage(id){$('stageSelect').value=id;switchTab('check');renderStage()}
+function renderEdit(){let s=db.stages.find(x=>x.id===$('manageStage').value)||db.stages[0];if(!s){$('editItems').innerHTML='لا توجد مراحل';return}$('editItems').innerHTML=s.items.map(x=>`<div class="item"><b>${esc(x.title)}</b><div class="muted">${esc(x.kind)}</div><div class="actions"><button class="secondary" onclick="editItem('${s.id}','${x.id}')">تعديل</button><button class="danger" onclick="deleteItem('${s.id}','${x.id}')">حذف</button></div></div>`).join('')}
+function editItem(sid,id){let x=findItem(sid,id);$('newTitle').value=x.title;$('newSteps').value=x.steps;$('newSpec').value=x.spec;$('newRisk').value=x.risk;$('newKind').value=x.kind;$('addItem').dataset.edit=id;$('addItem').textContent='حفظ التعديلات';$('manageStage').value=sid;renderEdit();window.scrollTo({top:0,behavior:'smooth'})}
+function deleteItem(sid,id){if(confirm('حذف هذا البند نهائياً؟')){let s=db.stages.find(x=>x.id===sid);s.items=s.items.filter(x=>x.id!==id);save()}}
+function switchTab(name){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===name+'Panel'));if(name==='check')renderStage();if(name==='manage')renderEdit()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('stageSelect').onchange=renderStage;$('manageStage').onchange=renderEdit;
+$('addItem').onclick=()=>{let sid=$('manageStage').value,s=db.stages.find(x=>x.id===sid);let obj={id:sid+'-'+Date.now(),title:$('newTitle').value.trim(),steps:$('newSteps').value,spec:$('newSpec').value,risk:$('newRisk').value,kind:$('newKind').value,done:false,note:'',status:'لم يفحص'};if(!obj.title){alert('اكتب اسم البند أولاً');return}let edit=$('addItem').dataset.edit;if(edit){let old=s.items.find(x=>x.id===edit);Object.assign(old,obj,{id:edit,done:old.done,note:old.note,status:old.status});delete $('addItem').dataset.edit;$('addItem').textContent='إضافة بند إلى المرحلة'}else s.items.push(obj);['newTitle','newSteps','newSpec','newRisk'].forEach(id=>$(id).value='');save()};
+$('addStage').onclick=()=>{let name=prompt('اسم المرحلة الجديدة:');if(!name)return;let id='X'+(db.stages.length+1);db.stages.push({id,name,desc:'مرحلة مضافة للمشروع',items:[]});save();$('manageStage').value=id;$('stageSelect').value=id};
+$('renameStage').onclick=()=>{let s=db.stages.find(x=>x.id===$('manageStage').value);if(!s)return;let name=prompt('الاسم الجديد للمرحلة:',s.name);if(name&&name.trim()){s.name=name.trim();save()}};
+function loadProjectForm(){let p=db.project||{};[['pname','name'],['owner','owner'],['contractor','contractor'],['consultant','consultant'],['engineer','engineer'],['location','location'],['startDate','startDate'],['pnotes','notes']].forEach(([a,b])=>$(a).value=p[b]||'')}
+$('saveProject').onclick=()=>{db.project={name:$('pname').value,owner:$('owner').value,contractor:$('contractor').value,consultant:$('consultant').value,engineer:$('engineer').value,location:$('location').value,startDate:$('startDate').value,notes:$('pnotes').value};save();alert('تم حفظ بيانات المشروع')};
+$('reportDate').value=new Date().toISOString().slice(0,10);
+$('saveReport').onclick=async()=>{let photos=[];for(let f of $('reportPhotos').files){if(f.size>1500000){alert('الصورة أكبر من 1.5MB؛ اختر صورة أصغر لتفادي امتلاء مساحة الهاتف.');continue}photos.push(await fileData(f))}let r={id:Date.now(),type:$('reportType').value,date:$('reportDate').value,work:$('workDone').value,resources:$('resources').value,materials:$('materials').value,issues:$('issues').value,actions:$('actionsText').value,next:$('nextPlan').value,photos};db.reports.unshift(r);save();alert('تم حفظ التقرير على هذا الجهاز')};
+function fileData(f){return new Promise(res=>{let r=new FileReader();r.onload=()=>res({name:f.name,data:r.result});r.readAsDataURL(f)})}
+function renderReports(){$('savedReports').innerHTML=db.reports.length?db.reports.map(r=>`<div class="item"><b>${esc(r.type)} – ${esc(r.date)}</b><div class="muted">${esc((r.work||'').slice(0,110))}</div><div class="actions"><button class="secondary" onclick="viewReport(${r.id})">عرض / طباعة</button><button class="danger" onclick="deleteReport(${r.id})">حذف</button></div></div>`).join(''):'لا توجد تقارير بعد.'}
+function viewReport(id){let r=db.reports.find(x=>x.id===id);let p=db.project||{};$('reportPanel').classList.remove('hidden');$('reportPanel').innerHTML=`<h2>${esc(r.type)}</h2><h3>${esc(p.name||'المشروع')}</h3><p>التاريخ: ${esc(r.date)} | المهندس: ${esc(p.engineer||'')}</p>${[['الأعمال المنفذة',r.work],['العمالة والمعدات',r.resources],['المواد',r.materials],['الملاحظات والمعوقات',r.issues],['الإجراءات التصحيحية',r.actions],['خطة الفترة القادمة',r.next]].map(([a,b])=>`<p><b>${a}</b><br>${esc(b||'—').replace(/\n/g,'<br>')}</p>`).join('')}<h3>ملخص قوائم الفحص</h3>${db.stages.map(s=>`<p>${esc(s.name)}: ${s.items.filter(x=>x.done).length}/${s.items.length}</p>`).join('')}<div class="actions no-print"><button onclick="window.print()">طباعة / حفظ PDF</button></div>`;$('reportPanel').scrollIntoView({behavior:'smooth'})}
+function deleteReport(id){if(confirm('حذف التقرير؟')){db.reports=db.reports.filter(r=>r.id!==id);save()}}
+$('printReport').onclick=()=>{let r={id:Date.now(),type:$('reportType').value,date:$('reportDate').value,work:$('workDone').value,resources:$('resources').value,materials:$('materials').value,issues:$('issues').value,actions:$('actionsText').value,next:$('nextPlan').value};db.reports.unshift(r);save();viewReport(r.id);window.print()};
+$('exportBackup').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'site-engineer-backup.json')};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('importBackupBtn').onclick=()=>$('importBackup').click();$('importBackup').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.stages||!x.project)throw 0;if(confirm('سيتم استبدال بيانات هذا الجهاز بالنسخة المستوردة. متابعة؟')){db=x;save();alert('تم الاستيراد')}}catch(err){alert('ملف النسخة الاحتياطية غير صالح')}};
+$('stageSelect').value='01';$('manageStage').value='01';renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installHint').textContent='يمكن تثبيته';$('installHint').style.cursor='pointer';$('installHint').onclick=async()=>{deferredPrompt.prompt();deferredPrompt=null}});
+</script>
+</body></html>
